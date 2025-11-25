@@ -1,0 +1,33 @@
+﻿{% extends "portfolio/base.html" %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h2">Latest resume download</h1>
+
+  {% if primary_resume %}
+    <div class="card my-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ primary_resume.title|default:primary_resume.file.name }}</h5>
+        <p class="card-text small text-muted">Last updated {{ primary_resume.uploaded_at|date:"M d, Y" }}</p>
+        <a class="btn btn-danger" href="{{ primary_resume.file.url }}" download>Download</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No primary resume selected. Upload one in the admin and mark it primary.</div>
+  {% endif %}
+
+  <h3>History</h3>
+  <ul class="list-group">
+    {% for r in history %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          {{ r.title|default:r.file.name }}{% if r.category %} <small class="text-muted">({{ r.category }})</small>{% endif %}
+          <div class="small text-muted">{{ r.uploaded_at|date:"M d, Y" }}</div>
+        </div>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ r.file.url }}" download>Download</a>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No resume versions available.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

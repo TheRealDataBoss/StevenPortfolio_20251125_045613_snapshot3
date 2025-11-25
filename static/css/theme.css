@@ -1,0 +1,108 @@
+﻿:root {
+  --page-bg: #f8fafc;
+  --text-color: #0f172a;
+  --primary: #0d6efd;
+  --primary-subtle: rgba(13,110,253,0.08);
+  --button-text: #ffffff;
+  --nav-bg: #0b1220;
+  --nav-text: #ffffff;
+  --hero-start: #0d6efd;
+  --hero-end: #6f42c1;
+  --hero-text: #ffffff;
+  --footer-bg: #0f172a;
+  --footer-text: #cbd5e1;
+}
+
+
+/* Headshot + LLC Banner visual controls */
+.headshot {
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: border-radius .15s ease;
+}
+
+.llc-banner {
+  display:block;
+  max-width:320px;
+  height: auto;
+  object-fit:contain;
+  vertical-align: middle;
+  margin-left: 20px;
+}
+.hero-branding {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+@media (max-width: 991px) {
+  .hero-branding { justify-content: center; margin-top: 20px; }
+}
+
+
+/* =========================
+   Hero-centered headshot + LLC banner
+   Appended by assistant: centers the headshot-group horizontally in the hero,
+   keeps the LLC banner to the right of the picture, and provides responsive fallback.
+   ========================= */
+
+/* Ensure common hero wrappers are positioned so the absolute centering works */
+.jumbotron, .hero, .hero-wrapper, .site-hero, .hero-section {
+  position: relative;
+}
+
+/* The group containing the headshot + banner. This will be centered in the hero */
+.hero-branding {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  z-index: 20;
+}
+
+/* headshot default visual (overrideable by inline style coming from admin headshot_size, headshot_shape) */
+.headshot {
+  object-fit: cover;
+  display:block;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* default fallback size - admin should set exact size via inline style */
+  width: 220px;
+  height: 220px;
+  border-radius: 50%; /* default: circle; admin-controlled class / inline style can override */
+}
+
+/* banner style to the right of the headshot */
+.llc-banner {
+  max-width: 340px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  vertical-align: middle;
+}
+
+/* On smaller screens the branding stacks below the text, becomes static flow (no absolute) */
+@media (max-width: 991px) {
+  .hero-branding {
+    position: static;
+    transform: none;
+    margin-top: 18px;
+    flex-direction: column-reverse;
+    gap: 12px;
+    justify-content: center;
+  }
+  .llc-banner {
+    max-width: 260px;
+  }
+}
+
+/* utility: if admin chooses square, headshot_shape == 'square' we keep rounded corner small */
+.headshot.square {
+  border-radius: 6px !important;
+}
